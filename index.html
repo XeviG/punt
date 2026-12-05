@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Punt</title>
+<script src="compat.js"></script>
+<meta name="theme-color" content="#7a2e2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="pdf_text.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="library">
+  <header class="bar"><h1>Punt</h1><span class="grow"></span>
+    <button id="backupBtn">Còpia</button>
+    <button id="importBtn" class="primary">+ Afegeix</button>
+  </header>
+  <p id="empty" hidden>Encara no hi ha cap llibre.<br>Toca «+ Afegeix» i tria un PDF o un EPUB.</p>
+  <ul id="books"></ul>
+</main>
+
+<main id="reader" hidden>
+  <header class="bar">
+    <button id="backBtn" aria-label="Biblioteca">‹</button>
+    <span id="title" class="grow"></span>
+    <button id="tocBtn" aria-label="Índex">☰</button>
+    <button id="markBtn" aria-label="Afegeix un marcador">🔖</button>
+    <button id="marksBtn">Marques</button>
+    <button id="viewBtn" aria-label="Aparença">Aa</button>
+  </header>
+  <div id="scroller"><div id="page"><div id="content"></div><div id="overlay"></div></div></div>
+  <footer class="bar">
+    <button id="prevBtn" aria-label="Anterior">◀</button>
+    <button id="where" class="grow"></button>
+    <button id="nextBtn" aria-label="Següent">▶</button>
+  </footer>
+  <div id="selbar" hidden>
+    <button data-color="y" class="sw y" aria-label="Subratlla en groc"></button>
+    <button data-color="g" class="sw g" aria-label="Subratlla en verd"></button>
+    <button data-color="b" class="sw b" aria-label="Subratlla en blau"></button>
+    <button data-color="p" class="sw p" aria-label="Subratlla en rosa"></button>
+    <button data-color="y" data-note="1">+ Nota</button>
+  </div>
+</main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="fileInput" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple hidden>
+<input type="file" id="restoreInput" accept=".json,application/json" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
